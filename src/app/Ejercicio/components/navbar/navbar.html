@@ -1,0 +1,29 @@
+
+<nav class="bg-purple-800 text-white px-6 py-4 flex justify-between items-center">
+  <!-- Logo o nombre de la aplicación -->
+  <div class="font-bold text-xl">Mi Aplicación</div>
+
+  <!-- Botón de cerrar sesión -->
+  <div class="flex space-x-3">
+    <!---
+    <button 
+      (click)="creartarea()" 
+      class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+      Crear Tarea
+    </button>
+  -->
+    <button 
+      (click)="VerListaDeTareas()" 
+      class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+      Ver lista de tareas
+    </button>
+    
+
+
+    <button 
+      (click)="logout()" 
+      class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
+      Logout
+    </button>
+  </div>
+</nav>

@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+    
+.main-card {
+background: rgba(255, 255, 255, 0.97);
+box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+border-radius: 28px;
+}

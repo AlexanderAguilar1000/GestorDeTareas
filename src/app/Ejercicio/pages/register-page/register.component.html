@@ -1,0 +1,49 @@
+<app-navbar></app-navbar>
+
+<div class="page">
+
+  <div class="form-container">
+    <h1>Crear Cuenta</h1>
+
+    <form>
+
+      <div class="input-group">
+        <label>Nombre de usuario</label>
+        <input [(ngModel)]="username" type="text" name="username" required>
+      </div>
+
+      <div class="input-group">
+        <label>Nombre</label>
+        <input [(ngModel)]="firstname" type="text" name="firstname" required>
+      </div>
+
+      <div class="input-group">
+        <label>Apellido</label>
+        <input [(ngModel)]="lastname" type="text" name="lastname" required>
+      </div>
+
+      <div class="input-group">
+        <label>País</label>
+        <input [(ngModel)]="country" type="text" name="country" required>
+      </div>
+
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input [(ngModel)]="password" type="password" name="password" required>
+      </div>
+
+      <button type="button" (click)="CrearCuentaOficial()"  class="button btn-register">
+        Registar
+      </button>
+
+      <!--
+      <button type="button" routerLink="/login" class="button btn-login">
+        Ya tengo una cuenta
+      </button>-->
+
+    </form>
+
+    <div class="wave"></div>
+  </div>
+
+</div>

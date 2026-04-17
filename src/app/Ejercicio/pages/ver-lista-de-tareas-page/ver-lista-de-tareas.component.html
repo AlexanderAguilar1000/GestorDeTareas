@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+
+<div class="w-full max-w-2xl mx-auto">
+    
+    <!-- Título superior -->
+    <div class="text-center mb-10">
+      <h1 class="text-5xl font-bold text-white mb-2 tracking-tight">Mis Tareas</h1>
+      <p class="text-purple-200 text-lg">Organiza tu día de forma sencilla</p>
+    </div>
+
+    <!-- Tarjeta principal -->
+    <div class="main-card p-10">
+      
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-semibold text-gray-800">Lista de Tareas</h2>
+        <button (click)="RedireccionagregarTarea()" 
+                class="bg-purple-600 hover:bg-purple-700 transition-all text-white px-6 py-3 rounded-2xl font-medium flex items-center gap-2 shadow-lg shadow-purple-500/30">
+          <span class="text-xl leading-none">+</span> 
+          Nueva Tarea
+        </button>
+      </div>
+
+      <!-- Lista de tareas -->
+       <div class="space-y-4 min-h-[400px]">
+            <div *ngFor="let tarea of tareasPendientes" (click)="RedireccionModificarTarea(tarea.id_tarea_asignada)" id="listaTareas" class="p-4 bg-white rounded-lg shadow flex justify-between items-center">
+              <div>
+                <h2 class="text-xl font-bold">{{ tarea.titulo }}</h2>
+                <p class="text-gray-600">{{ tarea.descripcion }}</p>
+                <!--<span class="px-3 py-1 rounded"
+                [ngClass]="tarea.completado ? 'bg-green-200' : 'bg-red-200'">
+                {{ tarea.completado ? 'Hecho' : 'Pendiente' }}
+                </span>-->
+              </div>  
+              <!--class="bg-purple-600 hover:bg-purple-700 transition-all text-white px-9 py-3 rounded-2xl font-medium flex items-center gap-2 shadow-lg shadow-purple-500/30"-->
+              <button (click)="toggleEstado(tarea,$event)"   [ngClass]="tarea.completado ? 'bg-green-200' : 'bg-red-200 px-9 py-3'">
+                {{ tarea.completado ? 'Hecho' : 'Pendiente' }} 
+                  
+              </button>
+            </div>
+       </div>
+       <div *ngIf="mensaje()" class="fixed top-5 left-1/2 transform -translate-x-1/2 
+            bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+        {{mensaje()}}
+       </div>
+      <!-- Footer con contador -->
+      <div class="mt-8 pt-6 border-t border-gray-100 flex justify-between items-center text-sm text-gray-500">
+        <span>Total de tareas: <strong id="totalTareas" class="text-gray-700">0</strong></span>
+        <span id="completadas" class="text-emerald-600 font-medium">0 completadas</span>
+      </div>
+    </div>
+
+</div>

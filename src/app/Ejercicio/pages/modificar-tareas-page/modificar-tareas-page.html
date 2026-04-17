@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+
+
+
+<div class="page">
+
+  <div class="form-container">
+    <h1>Modificar Tarea</h1>
+
+    <form>
+
+      <div class="input-group">
+        <label>Titulo</label>
+        <input [(ngModel)]="titulo" type="text" name="titulo" required>
+      </div>
+
+      <div class="input-group">
+        <label>Descripcion</label>
+        <input [(ngModel)]="descripcion" type="text" name="descripcion" required>
+      </div>
+
+      <div class="input-group">
+            <label>Estado</label>
+
+            <select [(ngModel)]="completado" name="completado" required>
+                <option [ngValue]="true">Hecho</option>
+                <option [ngValue]="false">Pendiente</option>
+            </select>
+     </div>
+
+      <button type="button" (click)="GuardarModificacion()"  class="button btn-register">
+        Registar
+      </button>
+
+      <!--
+      <button type="button" routerLink="/login" class="button btn-login">
+        Ya tengo una cuenta
+      </button>-->
+
+    </form>
+
+    <div class="wave"></div>
+  </div>
+
+</div>

@@ -1,0 +1,38 @@
+
+
+
+<app-navbar></app-navbar>
+
+<div class="page">
+
+  <div class="form-container">
+    <h1>Crear Cuenta</h1>
+
+    <form>
+
+        <div class="input-group">
+            <label>Título de la Tarea</label>
+            <input [(ngModel)]="titulo" type="text" name="titulo" required
+                class="border border-gray-300 rounded px-3 py-2 w-full">
+        </div>
+
+        <div class="input-group">
+            <label>Descripción de la Tarea</label>
+            <textarea [(ngModel)]="descripcion" name="descripcion" required
+                    rows="4" 
+                    class="border border-gray-300 rounded px-3 py-2 w-full resize-none"
+                    placeholder="Escribe los detalles de la tarea aquí..."></textarea>
+        </div>
+
+        
+
+        <button type="button" (click)="CrearTarea()"  
+                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg mt-3 w-full">
+            Registrar
+        </button>
+  </form>
+
+    <div class="wave"></div>
+  </div>
+
+</div>
