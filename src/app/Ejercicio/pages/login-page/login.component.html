@@ -1,86 +1,95 @@
-
 <div class="min-h-screen flex bg-gray-100 overflow-hidden">
-  <!-- Sidebar izquierda (oscura) -->
-  <div class="w-5/12 bg-[#1E2937] text-white flex items-center justify-center relative overflow-hidden">
-		<div class="text-center z-10 px-10">
-			<div class="flex items-center justify-center gap-3 mb-8">
-				
-				<h1 class="text-4xl font-semibold">Gestor De Tareas</h1>
-			</div>
-			<img src="img/PerfilCompu.jpeg" class="logo-login" />
-			<!---
-			<h2 class="text-5xl font-bold leading-tight mb-3">
-				Gestiona tus<br>tareas con<br>simplicidad
-			</h2>-->
-			<p class="text-gray-300 text-xl max-w-xs mx-auto py-5">
-				Organiza, colabora y completa proyectos más rápido.
-			</p>
-		</div>
-		<div class="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-emerald-500/20 to-transparent"></div>
-        
 
-		
-    
-    <!-- Fondo sutil opcional (ondas o patrón) 
-        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-blue-600/10 to-transparent"></div>-->
+  <!-- Sidebar izquierda -->
+  <div class="w-5/12 bg-[#1E2937] text-white flex items-center justify-center relative overflow-hidden">
+    <div class="text-center z-10 px-10">
+      <div class="flex items-center justify-center gap-3 mb-8">
+        <h1 class="text-4xl font-semibold">Gestor De Tareas</h1>
+      </div>
+
+      <img src="img/PerfilCompu.jpeg" class="mx-auto mb-6 rounded-xl shadow-lg" />
+
+      <p class="text-gray-300 text-xl max-w-xs mx-auto py-5">
+        Organiza, colabora y completa proyectos más rápido.
+      </p>
+    </div>
+
+    <div class="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-blue-900/20 to-transparent"></div>
   </div>
 
-  <!-- Panel del formulario (claro) -->
+  <!-- Panel del formulario -->
   <div class="flex-1 flex items-center justify-center p-10 relative">
-	 <div class="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white to-teal-100"></div>
-     <div class="absolute inset-0 opacity-40 bg-[radial-gradient(at_20%_30%,#6ee7b7_0%,transparent_6	0%),
-                                                 radial-gradient(at_80%_70%,#5eead4_0%,transparent_90%),
-                                                 radial-gradient(at_40%_80%,#a7f3d0_0%,transparent_100%)] pointer-events-none"></div>
- 
 
-    <div class="w-full max-w-md relative z-10">
+    <!-- Fondo suave (no blanco puro) -->
+    <div class="absolute inset-0 bg-slate-100"></div>
 
-		<div class="mb-8">
-			<h2 class="text-4xl font-semibold text-gray-900 mb-3">¡Bienvenido de nuevo!</h2>
-			<p class="text-gray-600 text-lg">Inicia sesión para poder ver tus tareas </p>
-        </div>
+    <!-- Card del formulario -->
+    <div class="w-full max-w-md relative z-10 bg-white rounded-3xl shadow-xl border border-gray-200 px-8 py-10">
+
+      <div class="mb-8 text-center">
+        <h2 class="text-3xl font-semibold text-gray-900 mb-2">
+          ¡Bienvenido de nuevo!
+        </h2>
+        <p class="text-gray-600">
+          Inicia sesión para continuar
+        </p>
+      </div>
+
       <form class="space-y-6">
-			<div>
-			<label class="block text-sm font-medium text-gray-700 mb-1.5">Correo electrónico</label>
-			<input [(ngModel)]="username" type="email" name="username" required
-					class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-emerald-600 "
-					placeholder="tu@email.com">
-			</div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">
+            Correo electrónico
+          </label>
+          <input
+            [(ngModel)]="username"
+            type="email"
+            name="username"
+            class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-blue-800"
+            placeholder="tu@email.com"
+          />
+        </div>
 
-			<div>
-			<label class="block text-sm font-medium text-gray-700 mb-1.5">Contraseña</label>
-			<input [(ngModel)]="password" type="password"  name="password"
-					class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-emerald-600"
-					placeholder="••••••••">
-			</div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1.5">
+            Contraseña
+          </label>
+          <input
+            [(ngModel)]="password"
+            type="password"
+            name="password"
+            class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-blue-800"
+            placeholder="••••••••"
+          />
+        </div>
 
-			<div class="flex items-center justify-between text-sm">
-			<label class="flex items-center gap-2">
-				<input type="checkbox" class="w-4 h-4 accent-blue-600">
-				<span class="text-gray-600">Recordarme</span>
-			</label>
-			<a href="#" class="text-blue-600 hover:underline">¿Olvidaste tu contraseña?</a>
-			</div>
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2">
+            <input type="checkbox" class="w-4 h-4 accent-blue-800" />
+            <span class="text-gray-600">Recordarme</span>
+          </label>
+          <a class="text-blue-800 hover:underline cursor-pointer">
+            ¿Olvidaste tu contraseña?
+          </a>
+        </div>
 
-			<button (click)="login()" type="submit"
-					class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-4 rounded-2xl
-                       transition-all shadow-md hover:shadow-lg text-lg">
-			Iniciar sesión
-			</button>
+        <button
+          (click)="login()"
+          type="submit"
+          class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-4 rounded-2xl transition-all shadow-md hover:shadow-lg text-lg"
+        >
+          Iniciar sesión
+        </button>
       </form>
 
-      <div class="my-6 text-center text-gray-400 text-sm"></div>
-    
-      <button (click)="CrearCuenta()" type="submit"
-                class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-4 rounded-2xl
-                       transition-all shadow-md hover:shadow-lg text-lg">
-          Registrate Gratis
-        </button>
-      <!---
-      <p class="text-center text-sm text-gray-500 mt-8">
-        ¿No tienes cuenta? 
-        <a href="#" class="text-blue-600 font-medium hover:underline">Regístrate gratis</a>
-      </p>-->
+      <div class="my-6 text-center text-gray-400 text-sm">o</div>
+
+      <button
+        (click)="CrearCuenta()"
+        type="button"
+        class="w-full border border-blue-900 text-blue-900 hover:bg-blue-900 hover:text-white font-semibold py-4 rounded-2xl transition-all shadow-sm text-lg"
+      >
+        Regístrate Gratis
+      </button>
     </div>
   </div>
 </div>
