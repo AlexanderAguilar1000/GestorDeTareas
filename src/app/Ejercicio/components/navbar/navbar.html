@@ -1,29 +1,19 @@
-
-<nav class="bg-purple-800 text-white px-6 py-4 flex justify-between items-center">
+<nav class="bg-[#1E2937] text-white px-6 py-4 flex justify-between items-center shadow-md">
   <!-- Logo o nombre de la aplicación -->
-  <div class="font-bold text-xl">Mi Aplicación</div>
+  <div class="font-semibold text-xl">Gestor De Tareas</div>
 
   <!-- Botón de cerrar sesión -->
-  <div class="flex space-x-3">
-    <!---
-    <button 
-      (click)="creartarea()" 
-      class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
-      Crear Tarea
+  <div class="flex gap-3">
+    <button
+      (click)="VerListaDeTareas()"
+      class="bg-blue-900 hover:bg-blue-800 text-white font-medium px-5 py-3 rounded-2xl transition-all shadow-sm text-sm">
+      Ver Tareas
     </button>
-  -->
-    <button 
-      (click)="VerListaDeTareas()" 
-      class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
-      Ver lista de tareas
-    </button>
-    
 
-
-    <button 
-      (click)="logout()" 
-      class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">
-      Logout
+    <button
+      (click)="logout()"
+      class="bg-gray-600 hover:bg-gray-700 text-white font-medium px-5 py-5 rounded-2xl transition-all shadow-sm text-sm">
+      Cerrar Sesión
     </button>
   </div>
 </nav>

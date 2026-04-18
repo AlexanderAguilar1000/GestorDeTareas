@@ -13,7 +13,7 @@ export const routes: Routes = [
     loadComponent:()=>import('./Ejercicio/pages/Inicio-page/inicio.component/inicio.component'),
     //para proteger las rutas Si el usuario no esta authenticated no lo deja ir a inicio 
     //sin guard el usuario puede navegar entre paginas sin estar autenticado 
-     canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
      
      
   },
