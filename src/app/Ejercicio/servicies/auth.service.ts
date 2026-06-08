@@ -3,14 +3,15 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { RegisterRequest } from '../interface/Ejercicio.interface';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
 
-  private LOGIN_URL='http://127.0.0.1:8080/auth/login';
-  private REGISTER_URL='http://127.0.0.1:8080/auth/register';
+  private LOGIN_URL=`${environment.apiBaseUrl}/auth/login`;
+  private REGISTER_URL=`${environment.apiBaseUrl}/auth/register`;
   //CON ESTA CLAVE PERMITE RECUPERAR EL TOKEN 
   private tokenKey='authToken';//nombre de la llave donde se guardara el token 
   
@@ -29,12 +30,7 @@ export class AuthService {
     return this.httpClient.post<any>(this.LOGIN_URL,{username,password}).pipe(
       tap(response=>{
         if(response.token){
-          console.log(response.token);
-          
-          //envio el token al localstorage 
           this.setToken(response.token);
-          //localStorage.setItem('firstname',response.firstname);
-          
         }
       }
 
@@ -63,20 +59,18 @@ export class AuthService {
   //metodo para validar el tiempo de expiración del token  y ver si el token existe dentro del localstorage 
   //Autenticamos 
   isAuthenticated():boolean{
-    const token=this.getToken();//extraigo el token 
-    //si no existe el token 
+    const token=this.getToken();
     if(!token){
-       return false;//devuelve false 
+       return false;
     }
-    //Un token tiene 3 partes 
-    //Header-Payload-Firma   
-    //Json permite convertir a JSON 
-    //atob decodificar el Token y permite convertirlo en texto legible 
-    const payload=JSON.parse(atob(token.split('.')[1]));//Separo el token y extraigo la parte del medio el Payload
-    const exp=payload.exp*1000;//lo convierto en milisegundos 
-    return Date.now()<exp;//dice si la fecha actual es menor que la fecha de expiración del token se confirma que no ha expirado 
-
-    //Cuando se crea u JSON Web token lo que hace es generar una fecha de creación y unna fecha fin  , si el token es menor que esa fecha de expiración el token es valido , sino no s valido 
+    try {
+      const payload=JSON.parse(atob(token.split('.')[1]));
+      const exp=payload.exp*1000;
+      return Date.now()<exp;
+    } catch {
+      this.logout();
+      return false;
+    }
   }
 
   //cerrar sección 
@@ -100,9 +94,12 @@ export class AuthService {
     const token = this.getToken();
     if (!token) return null;
 
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    // Usamos 'sub' como nombre/email si no hay firstname
-    return payload.sub || null;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return payload.sub || null;
+    } catch {
+      return null;
+    }
   }
 
 }

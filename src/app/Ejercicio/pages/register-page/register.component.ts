@@ -27,19 +27,32 @@ export default class RegisterComponent
     
   }
  
+  registerError:string='';
+
   CrearCuentaOficial():void{
-    //creo el objeto 
+    this.registerError='';
+    if(!this.username.trim() || !this.password.trim() || !this.firstname.trim() || !this.lastname.trim()){
+      this.registerError='Por favor, completa los campos obligatorios (usuario, nombre, apellido y contraseña).';
+      return;
+    }
+    if(this.password.length < 6){
+      this.registerError='La contraseña debe tener al menos 6 caracteres.';
+      return;
+    }
+
     const request={
-      username:this.username,
+      username:this.username.trim(),
       password:this.password,
-      firstname: this.firstname,
-      lastname: this.lastname,
-      country: this.country
+      firstname: this.firstname.trim(),
+      lastname: this.lastname.trim(),
+      country: this.country.trim()
     };
 
       this.authservice.register(request).subscribe({
         next:()=>this.router.navigate(['/Inicio']),
-        error:(err)=>console.error('El registro fallo',err)
+        error:()=>{
+          this.registerError='Error al crear la cuenta. Inténtalo de nuevo.';
+        }
       })
   }
 }

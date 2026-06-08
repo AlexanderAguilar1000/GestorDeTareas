@@ -27,17 +27,19 @@ export default class LoginComponent
     
   }
 
-  //metodo para invocar el Login que tengo dentro del service 
-  //llmo al metodo login del service 
+  loginError:string='';
+
   login():void{
-    
-    this.authservice.login(this.username,this.password).subscribe({
-      next:()=>this.router.navigate(['/Inicio']),//si la autentificación es correcta lo envia a INICIIO 
-      error:(err)=>{
-        //console.error('Login fallo',err)
-        const msg = err.error?.message || 'Error al registar credenciales';
-        // Mostrarlo con un alert
-        alert(msg);
+    this.loginError='';
+    if(!this.username.trim() || !this.password.trim()){
+      this.loginError='Por favor, completa todos los campos.';
+      return;
+    }
+
+    this.authservice.login(this.username.trim(),this.password).subscribe({
+      next:()=>this.router.navigate(['/Inicio']),
+      error:()=>{
+        this.loginError='Credenciales incorrectas. Inténtalo de nuevo.';
       }
     });
   }

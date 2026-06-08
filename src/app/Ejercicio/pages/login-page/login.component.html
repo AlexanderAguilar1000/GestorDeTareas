@@ -72,6 +72,10 @@
           </a>
         </div>
 
+        <div *ngIf="loginError" class="text-red-600 text-sm font-medium">
+          {{ loginError }}
+        </div>
+
         <button
           (click)="login()"
           type="submit"
