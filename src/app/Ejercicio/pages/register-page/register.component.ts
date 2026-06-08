@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 import { AuthService } from '../../servicies/auth.service';
 import { Router } from '@angular/router';
@@ -21,6 +21,7 @@ export default class RegisterComponent
   firstname: string = '';
   lastname: string = '';
   country: string = '';
+  errorMessage = signal<string | null>(null);
 
   //crear el constructor 
   constructor(private authservice:AuthService,private router:Router){
@@ -39,7 +40,11 @@ export default class RegisterComponent
 
       this.authservice.register(request).subscribe({
         next:()=>this.router.navigate(['/Inicio']),
-        error:(err)=>console.error('El registro fallo',err)
+        error:(err)=>{
+          const msg = err.error?.message || 'Error al registrar la cuenta. Intente nuevamente.';
+          this.errorMessage.set(msg);
+          setTimeout(() => this.errorMessage.set(null), 5000);
+        }
       })
   }
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Navbar } from '../../components/navbar/navbar';
 import { AuthService } from '../../servicies/auth.service';
 import { Router } from '@angular/router';
@@ -19,6 +19,7 @@ export default class CreartareaComponent {
   titulo:string='';
   descripcion:string='';
   completado:string='';
+  errorMessage = signal<string | null>(null);
 
   constructor(private tareaService:TareaServices,private router:Router){
     
@@ -35,9 +36,11 @@ export default class CreartareaComponent {
 
     this.tareaService.creartarea(requestTarea).subscribe({
       next:()=>this.router.navigate(['/Inicio']),
-      error:(err)=>console.error('El registro de tarea fallo',err)
-    }
-
-    )
+      error:(err)=>{
+        const msg = err.error?.message || 'Error al crear la tarea. Intente nuevamente.';
+        this.errorMessage.set(msg);
+        setTimeout(() => this.errorMessage.set(null), 5000);
+      }
+    })
  }
 }

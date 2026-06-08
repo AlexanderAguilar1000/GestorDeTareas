@@ -28,21 +28,26 @@ export class TareaServices
    
   cargarTareas(){
     const token = localStorage.getItem(this.tokenKey1);
+    if(!token){
+      console.error('No se encontró token de autenticación. Redirigiendo al login.');
+      this.router.navigate(['/Login']);
+      return;
+    }
 
     const headers = new HttpHeaders({
         Authorization: `Bearer ${token}`
        });
-       this.httpClient.get<TareasActualizadasRequest[]>(this.LISTA_TAREAS_URL,{headers}).subscribe(data=>{
-        this.tareasSignal.set(data);
-        //guardo la data en la señal 
-       })
-       //Que este httpClient te devuelva una lista de tareas 
-      //return this.httpClient.put<any>(`${this.MODIFICAR_TAREA_URL}/${id}`,requesttarea,{headers});
-      /*
-      this.httpClient.get<TareasActualizadasRequest[]> (`${this.LISTA_TAREAS_PENDIENTES}?completado=${completado}`,{headers}).subscribe(data=>{
-        this.tareasSignal.set(data);
-        //guardo la data en la señal 
-     })  ;*/
+       this.httpClient.get<TareasActualizadasRequest[]>(this.LISTA_TAREAS_URL,{headers}).subscribe({
+        next:(data)=>{
+          this.tareasSignal.set(data);
+        },
+        error:(err)=>{
+          console.error('Error al cargar las tareas:', err);
+          if(err.status === 401 || err.status === 403){
+            this.router.navigate(['/Login']);
+          }
+        }
+       });
    }
    
    //actualizar tarea any significa cualquier dato puede recibir 
@@ -64,6 +69,10 @@ export class TareaServices
   creartarea(requesttarea:TareaRequest):Observable<any>
   {
     const token=localStorage.getItem(this.tokenKey1);
+    if(!token){
+      this.router.navigate(['/Login']);
+      return new Observable(subscriber => subscriber.error({status: 401, message: 'No autenticado'}));
+    }
     const headers=new HttpHeaders({
       Authorization:`Bearer ${token}`
     });
@@ -74,6 +83,10 @@ export class TareaServices
   ModificaTarea(id: number,requesttarea:TareaModificadaRequest):Observable<any>
   {
     const token=localStorage.getItem(this.tokenKey1);
+    if(!token){
+      this.router.navigate(['/Login']);
+      return new Observable(subscriber => subscriber.error({status: 401, message: 'No autenticado'}));
+    }
     const headers=new HttpHeaders({
       Authorization:`Bearer ${token}`
     });
@@ -85,6 +98,10 @@ export class TareaServices
   ExtraerTarea(id:number):Observable<any>
   {
     const token=localStorage.getItem(this.tokenKey1);
+    if(!token){
+      this.router.navigate(['/Login']);
+      return new Observable(subscriber => subscriber.error({status: 401, message: 'No autenticado'}));
+    }
     const headers=new HttpHeaders({
       Authorization:`Bearer ${token}`
     });
@@ -98,9 +115,12 @@ export class TareaServices
   VerListaTareas():Observable<any>
   {
     const token=localStorage.getItem(this.tokenKey1);
-    //crea la cabecera del token 
+    if(!token){
+      this.router.navigate(['/Login']);
+      return new Observable(subscriber => subscriber.error({status: 401, message: 'No autenticado'}));
+    }
     const headers=new HttpHeaders({
-      Authorization:`Bearer ${token}`//que pasa si solo le envio el token sin la cabecer
+      Authorization:`Bearer ${token}`
     });
     return this.httpClient.get<any>(this.LISTA_TAREAS_URL,{headers});
   }
