@@ -2,18 +2,19 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from '../servicies/auth.service';
 import { inject } from '@angular/core';
 
-//Esto es para la authentificación 
-export const AuthGuard: CanActivateFn = (route, state) => {
-  const authService=inject(AuthService);//inyecto el servicio que tengo 
-  const router=inject(Router);//esto es para las rutas 
+function createAuthGuard(redirectIfAuthenticated: boolean, redirectTo: string): CanActivateFn {
+  return () => {
+    const authService = inject(AuthService);
+    const router = inject(Router);
 
-  //para ver si el usuario ha sido autenticado  y el token no caduco
-  if(authService.isAuthenticated()){
-    return true;//esto lo deja pasar
-  }
-  else{
-    //se usa corchete porque, navigate espera una arreglo de rutas no un string  y con esto lo busca en la lista de routeroutlet y permite la 
-    //redirección de página 
-    return router.navigate(['/login']);//si no cumple con los requisitos lo redirecciona al login 
-  }
-};
+    const isAuthenticated = authService.isAuthenticated();
+    if (isAuthenticated === redirectIfAuthenticated) {
+      return router.navigate([redirectTo]);
+    }
+    return true;
+  };
+}
+
+export const AuthGuard: CanActivateFn = createAuthGuard(false, '/login');
+
+export const AuthenticatedGuard: CanActivateFn = createAuthGuard(true, '/Inicio');
