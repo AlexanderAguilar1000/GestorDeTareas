@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+
 import { Navbar } from '../../components/navbar/navbar';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
@@ -16,12 +17,11 @@ import { TareasActualizadasRequest } from '../../interface/TareasActualizadas';
 })
 export default  class ModificarTareasPage
 {
-  //asi lo asigno 
-  //tareas=signal<TareasActualizadasRequest[]>;
   titulo: string = '';
   descripcion: string = '';
   completado: boolean =false;
-  id!:number;//asi se declara un varibale global 
+  id!:number;
+  errorMessage = signal<string | null>(null);
   constructor(private ruta:Router,private  tareaService:TareaServices,private route:ActivatedRoute){
 
   }
@@ -41,10 +41,16 @@ export default  class ModificarTareasPage
     this.completado=tarea.completado
   }
   else{
-     this.tareaService.ExtraerTarea(this.id).subscribe(data=>{
-    this.titulo=data.titulo;
-    this.descripcion=data.descripcion;
-    this.completado=data.completado;
+     this.tareaService.ExtraerTarea(this.id).subscribe({
+      next:(data)=>{
+        this.titulo=data.titulo;
+        this.descripcion=data.descripcion;
+        this.completado=data.completado;
+      },
+      error:(err)=>{
+        const msg = err.error?.message || 'Error al cargar la tarea. Intente nuevamente.';
+        this.errorMessage.set(msg);
+      }
     });
   }
   //accedo al abase de datos y modifico los valores ahora como estas 
@@ -69,7 +75,9 @@ export default  class ModificarTareasPage
          this.ruta.navigate(['/VerListaDeTareas']);
       },
        error:(err)=>{
-        console.error("Error al actualizar la tarea",err);
+        const msg = err.error?.message || 'Error al guardar los cambios. Intente nuevamente.';
+        this.errorMessage.set(msg);
+        setTimeout(() => this.errorMessage.set(null), 5000);
        }
          
        /*

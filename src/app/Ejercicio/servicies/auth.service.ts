@@ -63,20 +63,19 @@ export class AuthService {
   //metodo para validar el tiempo de expiración del token  y ver si el token existe dentro del localstorage 
   //Autenticamos 
   isAuthenticated():boolean{
-    const token=this.getToken();//extraigo el token 
-    //si no existe el token 
+    const token=this.getToken();
     if(!token){
-       return false;//devuelve false 
+       return false;
     }
-    //Un token tiene 3 partes 
-    //Header-Payload-Firma   
-    //Json permite convertir a JSON 
-    //atob decodificar el Token y permite convertirlo en texto legible 
-    const payload=JSON.parse(atob(token.split('.')[1]));//Separo el token y extraigo la parte del medio el Payload
-    const exp=payload.exp*1000;//lo convierto en milisegundos 
-    return Date.now()<exp;//dice si la fecha actual es menor que la fecha de expiración del token se confirma que no ha expirado 
-
-    //Cuando se crea u JSON Web token lo que hace es generar una fecha de creación y unna fecha fin  , si el token es menor que esa fecha de expiración el token es valido , sino no s valido 
+    try {
+      const payload=JSON.parse(atob(token.split('.')[1]));
+      const exp=payload.exp*1000;
+      return Date.now()<exp;
+    } catch (e) {
+      console.error('Token malformado, eliminando sesión:', e);
+      localStorage.removeItem(this.tokenKey);
+      return false;
+    }
   }
 
   //cerrar sección 
@@ -91,7 +90,9 @@ export class AuthService {
   register(request:RegisterRequest): Observable<any> {
     return this.httpClient.post<any>(this.REGISTER_URL, request).pipe(
       tap(response=>{
-        this.setToken(response.token);
+        if(response.token){
+          this.setToken(response.token);
+        }
       })
     );
   }
@@ -100,9 +101,13 @@ export class AuthService {
     const token = this.getToken();
     if (!token) return null;
 
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    // Usamos 'sub' como nombre/email si no hay firstname
-    return payload.sub || null;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      return payload.sub || null;
+    } catch (e) {
+      console.error('Error al decodificar el token:', e);
+      return null;
+    }
   }
 
 }
