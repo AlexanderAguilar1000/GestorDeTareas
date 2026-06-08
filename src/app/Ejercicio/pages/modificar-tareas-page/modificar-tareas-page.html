@@ -61,6 +61,10 @@
           </select>
         </div>
 
+        <div *ngIf="formError" class="text-red-600 text-sm font-medium">
+          {{ formError }}
+        </div>
+
         <button
           (click)="GuardarModificacion()"
           type="submit"

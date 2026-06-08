@@ -86,6 +86,10 @@
           />
         </div>
 
+        <div *ngIf="registerError" class="text-red-600 text-sm font-medium">
+          {{ registerError }}
+        </div>
+
         <button
           (click)="CrearCuentaOficial()"
           type="submit"

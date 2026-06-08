@@ -56,11 +56,23 @@ export default  class ModificarTareasPage
   
 
 
+  formError:string='';
+
   GuardarModificacion()
   {
+    this.formError='';
+    if(!this.titulo.trim()){
+      this.formError='El título es obligatorio.';
+      return;
+    }
+    if(!this.descripcion.trim()){
+      this.formError='La descripción es obligatoria.';
+      return;
+    }
+
     const request1={
-      titulo:this.titulo,
-      descripcion:this.descripcion,
+      titulo:this.titulo.trim(),
+      descripcion:this.descripcion.trim(),
       completado:this.completado
     }
     this.tareaService.ModificaTarea(this.id,request1).subscribe({
@@ -68,8 +80,8 @@ export default  class ModificarTareasPage
         this.tareaService.actualizarTareaEnMemoria(this.id,request1);
          this.ruta.navigate(['/VerListaDeTareas']);
       },
-       error:(err)=>{
-        console.error("Error al actualizar la tarea",err);
+       error:()=>{
+        this.formError='Error al actualizar la tarea. Inténtalo de nuevo.';
        }
          
        /*

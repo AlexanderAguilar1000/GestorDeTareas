@@ -1,22 +1,22 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { RegisterRequest } from '../interface/Ejercicio.interface';
 import { Observable } from 'rxjs';
 import { TareaRequest } from '../interface/TareaInterface';
 import { TareaModificadaRequest } from '../interface/TareaModificada';
 import { TareasActualizadasRequest } from '../interface/TareasActualizadas';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TareaServices
 {
-  private CREAR_TAREA_URL='http://127.0.0.1:8080/tarea/creartarea';
-  private LISTA_TAREAS_URL='http://127.0.0.1:8080/tarea/ListaTareas';
-  private BUSCAR_TAREA_URL='http://127.0.0.1:8080/tarea/BuscarTarea';//si tiene un id no le pongas 
-  private MODIFICAR_TAREA_URL='http://127.0.0.1:8080/tarea/ModificarTareas';                                                                  //lo pones cuando llamas al metodo 
-  private LISTA_TAREAS_PENDIENTES='http://127.0.0.1:8080/tarea/BuscarTareasTerminadas'
+  private CREAR_TAREA_URL=`${environment.apiBaseUrl}/tarea/creartarea`;
+  private LISTA_TAREAS_URL=`${environment.apiBaseUrl}/tarea/ListaTareas`;
+  private BUSCAR_TAREA_URL=`${environment.apiBaseUrl}/tarea/BuscarTarea`;
+  private MODIFICAR_TAREA_URL=`${environment.apiBaseUrl}/tarea/ModificarTareas`;
+  private LISTA_TAREAS_PENDIENTES=`${environment.apiBaseUrl}/tarea/BuscarTareasTerminadas`;
   //LOQUE AGREGUE 
   //la señal 
   private tareasSignal=signal<TareasActualizadasRequest[]>([]);

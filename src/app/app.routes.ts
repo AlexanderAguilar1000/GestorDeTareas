@@ -26,18 +26,18 @@ export const routes: Routes = [
   },
   {
     path:'creartarea',
-    loadComponent:()=>import('./Ejercicio/pages/creartarea-pages/creartarea.component')
-
+    loadComponent:()=>import('./Ejercicio/pages/creartarea-pages/creartarea.component'),
+    canActivate: [AuthGuard]
   },
   {
     path:'VerListaDeTareas',
-    loadComponent:()=>import('./Ejercicio/pages/ver-lista-de-tareas-page/ver-lista-de-tareas-page')
-
+    loadComponent:()=>import('./Ejercicio/pages/ver-lista-de-tareas-page/ver-lista-de-tareas-page'),
+    canActivate: [AuthGuard]
   },
   {
     path:'ModificarTareas/:id',
-    loadComponent:()=>import('./Ejercicio/pages/modificar-tareas-page/modificar-tareas-page')
-
+    loadComponent:()=>import('./Ejercicio/pages/modificar-tareas-page/modificar-tareas-page'),
+    canActivate: [AuthGuard]
   },
   {
     path:'**',

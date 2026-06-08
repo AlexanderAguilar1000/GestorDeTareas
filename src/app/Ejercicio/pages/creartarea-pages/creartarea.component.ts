@@ -25,19 +25,31 @@ export default class CreartareaComponent {
   }
 
 
+ formError:string='';
+
  CrearTarea():void
  {
+    this.formError='';
+    if(!this.titulo.trim()){
+      this.formError='El título de la tarea es obligatorio.';
+      return;
+    }
+    if(!this.descripcion.trim()){
+      this.formError='La descripción de la tarea es obligatoria.';
+      return;
+    }
+
     const requestTarea={
-      titulo:this.titulo,
-      descripcion:this.descripcion,
+      titulo:this.titulo.trim(),
+      descripcion:this.descripcion.trim(),
       completado:this.completado
     };
 
     this.tareaService.creartarea(requestTarea).subscribe({
       next:()=>this.router.navigate(['/Inicio']),
-      error:(err)=>console.error('El registro de tarea fallo',err)
-    }
-
-    )
+      error:()=>{
+        this.formError='Error al crear la tarea. Inténtalo de nuevo.';
+      }
+    })
  }
 }
